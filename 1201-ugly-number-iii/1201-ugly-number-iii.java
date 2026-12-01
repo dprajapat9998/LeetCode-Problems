@@ -1,28 +1,33 @@
 class Solution {
-    public int nthUglyNumber(int n, int a, int b, int c) {
-        long ab = lcm(a, b), bc  = lcm(b, c);
-        long ac = lcm(a, c), abc = lcm(ab, c);
+    private long gcd(long x, long y) {
+        while (y != 0) {
+            long t = x % y;
+            x = y;
+            y = t;
+        }
+        return x;
+    }
 
-        long lo = 1, hi = 2000000000L;
+    private long lcm(long x, long y) {
+        return x / gcd(x, y) * y;
+    }
+
+    public int nthUglyNumber(int n, int a, int b, int c) {
+        long A = a, B = b, C = c;
+        long ab = lcm(A, B), bc = lcm(B, C), ac = lcm(A, C);
+        long abc = lcm(ab, C);
+
+        long lo = 1;
+        long hi = Math.min(2_000_000_000L, (long) n * Math.min(a, Math.min(b, c)));
 
         while (lo < hi) {
-            long m = lo + (hi - lo) / 2;
-            long freq = m / a + m / b + m / c - m / ab - m / bc - m / ac + m / abc;
-            
-            if (freq < n)
-                lo = m + 1;
-            else
-                hi = m;
+            long mid = lo + (hi - lo) / 2;
+            long cnt = mid / A + mid / B + mid / C
+                     - mid / ab - mid / bc - mid / ac
+                     + mid / abc;
+            if (cnt >= n) hi = mid;
+            else lo = mid + 1;
         }
-
         return (int) lo;
-    }
-
-    long lcm(long a, long b) {
-        return a / gcd(a, b) * b;
-    }
-
-    long gcd(long a, long b) {
-        return b == 0 ? a : gcd(b, a % b);
     }
 }
