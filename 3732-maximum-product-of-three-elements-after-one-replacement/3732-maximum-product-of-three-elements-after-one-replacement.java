@@ -18,7 +18,7 @@ class Solution {
         
        
        
-        ans = (long)((long)max*(long)max2*(long)Math.pow(10,5));
+        ans = ((long)max*(long)max2*(long)Math.pow(10,5));
         return ans;
     }
 }
