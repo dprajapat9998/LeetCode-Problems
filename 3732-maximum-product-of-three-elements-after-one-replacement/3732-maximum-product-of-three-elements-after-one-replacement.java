@@ -1,6 +1,5 @@
 class Solution {
     public long maxProduct(int[] nums) {
-        long ans=0;
         int max=-1;
         int max2=-1;
         for(int i=0;i<nums.length;i++){
@@ -18,7 +17,6 @@ class Solution {
         
        
        
-        ans = ((long)max*(long)max2*(long)Math.pow(10,5));
-        return ans;
+       return (long)max*(long)max2*(long)Math.pow(10,5);
     }
 }
