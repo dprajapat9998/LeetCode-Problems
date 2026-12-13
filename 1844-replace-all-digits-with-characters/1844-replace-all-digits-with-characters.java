@@ -6,9 +6,8 @@ class Solution {
                 sb.append(s.charAt(i));
                 
             }else{
-                int index = s.charAt(i)-'0';
-                char c = (char) (s.charAt(i-1) + index);
-                sb.append(c);
+                
+                sb.append((char) (s.charAt(i-1) + s.charAt(i)-'0'));
             }
         }
         return sb.toString();
